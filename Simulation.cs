@@ -258,7 +258,17 @@ namespace TrafficSim
             // 2. Гэрлийн хугацаа
             Light.Tick();
 
-            // 3. Ногоон чиглэлээс 1 машин нэвтэрнэ
+            // 3. Ногоон чиглэлээс машин нэвтэрнэ
+            PassCars();
+
+            // 4. Статистик
+            for (int d = 0; d < 4; d++)
+                if (X.Queue(d).Count > MaxQueue[d]) MaxQueue[d] = X.Queue(d).Count;
+        }
+
+        // Ногоон чиглэл бүрээс 1 машин нэвтрүүлнэ
+        private void PassCars()
+        {
             for (int d = 0; d < 4; d++)
             {
                 if (Light.IsGreen(d) && !X.Queue(d).IsEmpty)
@@ -268,10 +278,6 @@ namespace TrafficSim
                     TotalWait[d] += Step - c.ArrivalStep;
                 }
             }
-
-            // 4. Статистик
-            for (int d = 0; d < 4; d++)
-                if (X.Queue(d).Count > MaxQueue[d]) MaxQueue[d] = X.Queue(d).Count;
         }
 
         public void Run(int steps)
@@ -300,6 +306,19 @@ namespace TrafficSim
             int n = 0;
             for (int d = 0; d < 4; d++) n += Passed[d];
             return n;
+        }
+
+        // Бүх чиглэлийн нийт дундаж хүлээлт (секунд)
+        public double OverallAvgWait()
+        {
+            long wait = 0;
+            int cars = 0;
+            for (int d = 0; d < 4; d++)
+            {
+                wait += TotalWait[d];
+                cars += Passed[d];
+            }
+            return cars == 0 ? 0.0 : (double)wait / cars;
         }
 
         public double AvgWait(int d)
