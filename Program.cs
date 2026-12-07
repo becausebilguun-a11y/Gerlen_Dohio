@@ -152,6 +152,7 @@ namespace TrafficSim
             }
             Console.WriteLine();
             Console.WriteLine("Нийт нэвтэрсэн: " + sim.TotalPassed() + " | Нийт хүлээж буй: " + sim.X.TotalWaiting + " | Нийт ирсэн: " + sim.Arrived);
+            Console.WriteLine("Нийт дундаж хүлээлт: " + sim.OverallAvgWait().ToString("F1", CultureInfo.InvariantCulture) + "с");
         }
 
         // ---------------- оролтын туслахууд ----------------
@@ -163,7 +164,7 @@ namespace TrafficSim
 
         private static int ReadDirection()
         {
-            Console.WriteLine("Чиглэл: 1=Хойд 2=Дорнод 3=Өмнөд 4=Баруун");
+            Console.WriteLine("Чиглэл: 1=Хойд 2=Зүүн 3=Урд 4=Баруун");
             return ReadInt("Чиглэл", 1, 1, 4) - 1;
         }
 
