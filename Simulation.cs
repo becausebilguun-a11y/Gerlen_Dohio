@@ -5,7 +5,7 @@ namespace TrafficSim
     public static class Dir
     {
         public const int North = 0, East = 1, South = 2, West = 3;
-        public static readonly string[] Names = { "Хойд", "Дорнод", "Өмнөд", "Баруун" };
+        public static readonly string[] Names = { "Хойд", "Зүүн", "Урд", "Баруун" };
     }
 
     public class Car
@@ -91,14 +91,14 @@ namespace TrafficSim
     }
 
     // =====================================================================
-    // Гэрлэн дохио: Хойд-Өмнөд (axis 0) ба Дорнод-Баруун (axis 1) ээлжлэнэ.
+    // Гэрлэн дохио: Хойд-Урд (axis 0) ба Зүүн-Баруун (axis 1) ээлжлэнэ.
     // Хамт ногоон асах чиглэлийг графаас авна (axis чиглэл + түүний хөрш).
     // =====================================================================
     public class TrafficLight
     {
         private readonly Intersection x;
         private readonly Config cfg;
-        private int axis;          // 0 = Хойд-Өмнөд, 1 = Дорнод-Баруун
+        private int axis;          // 0 = Хойд-Урд, 1 = Зүүн-Баруун
         private bool yellow;
         private int remaining;
 
@@ -111,7 +111,7 @@ namespace TrafficSim
             this.cfg = cfg;
             axis = 0;
             yellow = false;
-            remaining = Math.Max(1, cfg.Green) + 1; // 1-р алхамд шууд хасагдана
+            remaining = Math.Max(1, cfg.Green);
         }
 
         private bool InGroup(int d)
@@ -137,7 +137,7 @@ namespace TrafficSim
 
         public string Describe()
         {
-            string axisName = axis == 0 ? "Хойд-Өмнөд" : "Дорнод-Баруун";
+            string axisName = axis == 0 ? "Хойд-Урд" : "Зүүн-Баруун";
             return axisName + " " + (yellow ? "ШАР" : "НОГООН") + " (үлдсэн " + remaining + "с)";
         }
 
@@ -200,7 +200,7 @@ namespace TrafficSim
         {
             new double[] { 1.6, 1.0, 0.6, 1.0 },   // Өглөө: Хойд ачаалалтай
             new double[] { 0.7, 0.7, 0.7, 0.7 },   // Өдөр: сул
-            new double[] { 0.6, 1.0, 1.6, 1.0 }    // Орой: Өмнөд ачаалалтай
+            new double[] { 0.6, 1.0, 1.6, 1.0 }    // Орой: Урд ачаалалтай
         };
 
         public Simulation(Config cfg)
