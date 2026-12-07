@@ -81,13 +81,6 @@ namespace TrafficSim
             }
             return false;
         }
-
-        public void Clear()
-        {
-            head = null;
-            tail = null;
-            count = 0;
-        }
     }
 
     // =====================================================================
@@ -125,9 +118,7 @@ namespace TrafficSim
         {
             if (count == 0) throw new InvalidOperationException("Стек хоосон");
             count--;
-            T value = items[count];
-            items[count] = default(T);
-            return value;
+            return items[count];
         }
 
         // O(1)
